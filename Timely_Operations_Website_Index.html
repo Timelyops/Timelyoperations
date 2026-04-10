@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Timely Operations</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --green: #1B4332;
+  --green2: #2D6A4F;
+  --gold: #B8952A;
+  --gold-light: #D4AE5A;
+  --cream: #FAF7F2;
+  --sage: #EDF4F0;
+  --near-black: #0D0D0D;
+  --muted: #666;
+  --border: #E0DBD2;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:#fff;color:var(--near-black);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(8px);border-bottom:0.5px solid var(--border);padding:0 5%;}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px;}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--green);letter-spacing:0.06em;text-decoration:none;}
+.nav-logo span{display:block;font-family:'DM Sans',sans-serif;font-size:0.6rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-top:2px;}
+.nav-links{display:flex;align-items:center;gap:2.5rem;}
+.nav-links a{font-size:0.8rem;font-weight:400;letter-spacing:0.06em;text-decoration:none;color:var(--muted);transition:color 0.2s;}
+.nav-links a:hover{color:var(--green);}
+.nav-cta{background:var(--green);color:#fff !important;padding:10px 22px;border-radius:2px;font-weight:500 !important;letter-spacing:0.05em !important;transition:background 0.2s !important;}
+.nav-cta:hover{background:var(--green2) !important;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 5% 80px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:0;right:0;width:45%;height:100%;background:var(--sage);z-index:0;}
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;width:100%;position:relative;z-index:1;}
+.hero-tag{font-size:0.7rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,5vw,4.2rem);font-weight:700;line-height:1.08;color:var(--green);margin-bottom:24px;}
+.hero-title em{font-style:italic;color:var(--gold);}
+.hero-sub{font-size:1rem;line-height:1.75;color:var(--muted);max-width:420px;margin-bottom:40px;}
+.hero-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
+.btn-primary{background:var(--green);color:#fff;padding:14px 32px;border-radius:2px;font-size:0.85rem;font-weight:500;letter-spacing:0.06em;text-decoration:none;transition:background 0.2s;}
+.btn-primary:hover{background:var(--green2);}
+.btn-ghost{color:var(--green);font-size:0.85rem;font-weight:500;letter-spacing:0.06em;text-decoration:none;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--gold);padding-bottom:2px;}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:48px;background:#fff;border:0.5px solid var(--border);}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;color:var(--green);line-height:1;}
+.stat-label{font-size:0.75rem;color:var(--muted);margin-top:4px;letter-spacing:0.04em;}
+.stat-gold{color:var(--gold);}
+.stat-divider{width:24px;height:2px;background:var(--gold);margin:8px 0;}
+
+/* DUAL RULE */
+.dual-rule{display:flex;gap:4px;margin-bottom:16px;}
+.rule-green{height:2px;width:40px;background:var(--green);}
+.rule-gold{height:2px;width:20px;background:var(--gold);}
+
+/* SECTIONS */
+section{padding:100px 5%;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.section-tag{font-size:0.7rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--green);line-height:1.15;margin-bottom:16px;}
+.section-sub{font-size:0.95rem;color:var(--muted);line-height:1.75;max-width:520px;}
+
+/* ABOUT */
+.about{background:var(--cream);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-img{aspect-ratio:3/4;background:var(--sage);position:relative;overflow:hidden;}
+.about-img::after{content:'ESTHER C.';position:absolute;bottom:24px;left:24px;font-family:'Cormorant Garamond',serif;font-size:0.9rem;letter-spacing:0.15em;color:var(--green);font-weight:600;}
+.about-img-placeholder{width:100%;height:100%;background:linear-gradient(160deg,var(--sage) 0%,var(--border) 100%);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:5rem;color:var(--green);opacity:0.15;}
+.about-content p{font-size:0.95rem;line-height:1.8;color:#444;margin-bottom:20px;}
+.about-content strong{color:var(--green);font-weight:500;}
+.about-quote{border-left:2px solid var(--gold);padding-left:24px;margin:32px 0;}
+.about-quote p{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;color:var(--green);line-height:1.5;}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:60px;}
+.service-card{background:#fff;padding:40px 32px;transition:background 0.2s;}
+.service-card:hover{background:var(--sage);}
+.service-icon{width:40px;height:40px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;margin-bottom:24px;}
+.service-icon span{font-size:1.1rem;color:var(--gold);}
+.service-num{font-family:'Cormorant Garamond',serif;font-size:0.85rem;color:var(--gold);font-weight:600;letter-spacing:0.1em;margin-bottom:12px;}
+.service-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--green);margin-bottom:12px;line-height:1.3;}
+.service-desc{font-size:0.85rem;color:var(--muted);line-height:1.7;margin-bottom:24px;}
+.service-price{font-size:0.75rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);}
+
+/* PROCESS */
+.process{background:var(--green);}
+.process .section-tag{color:var(--gold);}
+.process .section-title{color:#fff;}
+.process .section-sub{color:rgba(255,255,255,0.6);}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.1);margin-top:60px;}
+.process-step{padding:40px 28px;background:var(--green);}
+.step-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:rgba(255,255,255,0.12);line-height:1;margin-bottom:16px;}
+.step-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:#fff;margin-bottom:10px;}
+.step-desc{font-size:0.8rem;color:rgba(255,255,255,0.55);line-height:1.7;}
+.step-gold-line{width:24px;height:1px;background:var(--gold);margin-bottom:16px;}
+
+/* PROOF */
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px;}
+.proof-card{border:0.5px solid var(--border);padding:36px 28px;}
+.proof-stat{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:8px;}
+.proof-desc{font-size:0.85rem;color:var(--muted);line-height:1.6;margin-bottom:16px;}
+.proof-client{font-size:0.75rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--green);}
+
+/* CONTACT */
+.contact{background:var(--cream);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.form-group{margin-bottom:20px;}
+.form-group label{display:block;font-size:0.75rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--green);margin-bottom:8px;}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:14px 16px;border:0.5px solid var(--border);background:#fff;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--near-black);outline:none;transition:border-color 0.2s;border-radius:0;}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--green);}
+.form-group textarea{height:120px;resize:vertical;}
+.form-submit{background:var(--green);color:#fff;border:none;padding:16px 40px;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;width:100%;transition:background 0.2s;}
+.form-submit:hover{background:var(--green2);}
+.contact-info{padding-top:8px;}
+.contact-info h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--green);margin-bottom:16px;}
+.contact-info p{font-size:0.9rem;color:var(--muted);line-height:1.8;margin-bottom:32px;}
+.contact-detail{display:flex;flex-direction:column;gap:16px;margin-bottom:40px;}
+.contact-item{display:flex;flex-direction:column;gap:3px;}
+.contact-item-label{font-size:0.7rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);}
+.contact-item-val{font-size:0.9rem;color:var(--green);font-weight:500;}
+
+/* FOOTER */
+footer{background:var(--near-black);padding:60px 5% 32px;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:48px;flex-wrap:wrap;gap:32px;}
+.footer-brand .nav-logo{color:#fff;}
+.footer-brand .nav-logo span{color:var(--gold);}
+.footer-brand p{font-size:0.82rem;color:rgba(255,255,255,0.4);margin-top:12px;max-width:260px;line-height:1.7;}
+.footer-links{display:flex;gap:40px;flex-wrap:wrap;}
+.footer-col h4{font-size:0.7rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.footer-col a{display:block;font-size:0.82rem;color:rgba(255,255,255,0.5);text-decoration:none;margin-bottom:10px;transition:color 0.2s;}
+.footer-col a:hover{color:#fff;}
+.footer-bottom{border-top:0.5px solid rgba(255,255,255,0.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.footer-bottom p{font-size:0.75rem;color:rgba(255,255,255,0.25);}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.fade-up.visible{opacity:1;transform:none;}
+
+@media(max-width:900px){
+  .hero-inner,.about-grid,.contact-grid{grid-template-columns:1fr;}
+  .hero::before{display:none;}
+  .hero-stats{grid-template-columns:repeat(2,1fr);}
+  .services-grid{grid-template-columns:1fr;}
+  .process-steps{grid-template-columns:repeat(2,1fr);}
+  .proof-grid{grid-template-columns:1fr;}
+  nav .nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">TIMELY
+      <span>Operations</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#results">Results</a>
+      <a href="#contact" class="nav-cta">Book a Call</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="fade-up">
+      <div class="hero-tag">Operations Consulting</div>
+      <h1 class="hero-title">Let Your Business<br/><em>Run Without You.</em></h1>
+      <p class="hero-sub">Timely Operations helps solo entrepreneurs and growing businesses build the systems, processes, and infrastructure to scale — without working more hours.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Book Your Ops Audit</a>
+        <a href="#services" class="btn-ghost">View Services →</a>
+      </div>
+    </div>
+    <div class="hero-stats fade-up" style="transition-delay:0.15s;">
+      <div>
+        <div class="stat-num">50<span class="stat-gold">+</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat-label">Businesses transformed</div>
+      </div>
+      <div>
+        <div class="stat-num">90</div>
+        <div class="stat-divider"></div>
+        <div class="stat-label">Days to results</div>
+      </div>
+      <div>
+        <div class="stat-num">40<span class="stat-gold">%</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat-label">Avg. revenue growth</div>
+      </div>
+      <div>
+        <div class="stat-num">$1<span class="stat-gold">K+</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat-label">Investment starting from</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img fade-up">
+        <div class="about-img-placeholder">E</div>
+      </div>
+      <div class="about-content fade-up" style="transition-delay:0.1s;">
+        <div class="section-tag">About Esther</div>
+        <div class="dual-rule"><div class="rule-green"></div><div class="rule-gold"></div></div>
+        <h2 class="section-title">Precision. Execution. Results.</h2>
+        <p>I'm Esther Chukwujekwu, founder of Timely Operations. I work with solo entrepreneurs and mid-size businesses who are ready to stop running their business on instinct and start running it on <strong>systems</strong>.</p>
+        <p>Most business owners I meet are talented, driven, and completely overwhelmed. Not because they're not working hard enough — but because their operations haven't kept up with their ambition.</p>
+        <div class="about-quote">
+          <p>"I don't just consult. I build the architecture that lets your business scale without you being the bottleneck."</p>
+        </div>
+        <p>If you're ready to invest in the infrastructure your business deserves, let's talk.</p>
+        <a href="#contact" class="btn-primary" style="margin-top:24px;display:inline-block;">Work With Me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="section-tag">What We Do</div>
+      <div class="dual-rule"><div class="rule-green"></div><div class="rule-gold"></div></div>
+      <h2 class="section-title">Services Built for Scale</h2>
+      <p class="section-sub">Every engagement is built around one goal: creating operations that grow with you, not against you.</p>
+    </div>
+    <div class="services-grid fade-up" style="transition-delay:0.1s;">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3 class="service-title">Operations Audit</h3>
+        <p class="service-desc">A deep-dive into your current business systems. We identify every bottleneck, leak, and inefficiency — then map the exact fixes needed to unlock your next level of growth.</p>
+        <div class="service-price">Starting from $1,000</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3 class="service-title">Systems Build-Out</h3>
+        <p class="service-desc">We design and implement your full operational infrastructure — SOPs, onboarding workflows, delegation frameworks, and task management systems — built for your business.</p>
+        <div class="service-price">Custom pricing</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3 class="service-title">90-Day Transformation</h3>
+        <p class="service-desc">Our signature engagement. Audit, build, implement, and train — all in 90 days. You walk away with a fully operational business that runs with or without you in the room.</p>
+        <div class="service-price">Premium package</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="section-tag">How It Works</div>
+      <div class="dual-rule"><div class="rule-green"></div><div class="rule-gold"></div></div>
+      <h2 class="section-title">The Timely Method</h2>
+      <p class="section-sub">A proven four-step process that takes your business from chaos to clarity in 90 days.</p>
+    </div>
+    <div class="process-steps fade-up" style="transition-delay:0.1s;">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-gold-line"></div>
+        <div class="step-title">Audit</div>
+        <p class="step-desc">Full operations audit. We map every process, find every leak, and build your transformation roadmap.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-gold-line"></div>
+        <div class="step-title">Design</div>
+        <p class="step-desc">We design your new operational infrastructure — SOPs, workflows, delegation systems, and tech stack.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-gold-line"></div>
+        <div class="step-title">Build</div>
+        <p class="step-desc">We implement everything — not just plan it. Your systems are built, tested, and refined to your business.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-gold-line"></div>
+        <div class="step-title">Hand Off</div>
+        <p class="step-desc">We train you and your team, then hand you a business that runs without you being in every decision.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="section-tag">Client Results</div>
+      <div class="dual-rule"><div class="rule-green"></div><div class="rule-gold"></div></div>
+      <h2 class="section-title">Real Results. Real Businesses.</h2>
+      <p class="section-sub">These aren't projections. They're what happens when operations finally catch up with ambition.</p>
+    </div>
+    <div class="proof-grid fade-up" style="transition-delay:0.1s;">
+      <div class="proof-card">
+        <div class="proof-stat">+40%</div>
+        <p class="proof-desc">Revenue increase in 90 days after a full operations overhaul and delegation system build-out.</p>
+        <div class="proof-client">E-commerce founder — Dallas, TX</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-stat">−15 hrs</div>
+        <p class="proof-desc">Hours saved per week after installing SOPs and a trained VA using Timely Operations frameworks.</p>
+        <div class="proof-client">Consulting firm owner</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-stat">3× faster</div>
+        <p class="proof-desc">Client onboarding time reduced from 3 hours to under 45 minutes with a new automated workflow.</p>
+        <div class="proof-client">Service business — 6 figures</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="fade-up">
+        <div class="section-tag">Get Started</div>
+        <div class="dual-rule"><div class="rule-green"></div><div class="rule-gold"></div></div>
+        <h2 class="section-title">Book Your<br/>Ops Audit</h2>
+        <p class="section-sub" style="margin-bottom:32px;">Ready to find out what's costing your business time and money? Let's talk. The audit is the first step — and it changes everything.</p>
+        <div class="contact-detail">
+          <div class="contact-item">
+            <span class="contact-item-label">Email</span>
+            <span class="contact-item-val">hello@timelyoperations.com</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-label">Based in</span>
+            <span class="contact-item-val">Dallas, Texas — serving clients nationwide</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-label">Response time</span>
+            <span class="contact-item-val">Within 24 hours</span>
+          </div>
+        </div>
+      </div>
+      <div class="fade-up" style="transition-delay:0.1s;">
+        <div class="form-group">
+          <label>Your name</label>
+          <input type="text" placeholder="Jane Smith"/>
+        </div>
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" placeholder="jane@yourbusiness.com"/>
+        </div>
+        <div class="form-group">
+          <label>Business type</label>
+          <select>
+            <option>Solo entrepreneur</option>
+            <option>Small business (2–10 employees)</option>
+            <option>Mid-size company (10+ employees)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>What's your biggest ops challenge?</label>
+          <textarea placeholder="Tell me what's not working in your business right now..."></textarea>
+        </div>
+        <button class="form-submit">Book My Audit →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="nav-logo" style="color:#fff;">TIMELY<span>Operations</span></a>
+        <p>Precision. Execution. Results. We build the operational architecture your business needs to scale.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#results">Results</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#services">Ops Audit</a>
+          <a href="#services">Systems Build</a>
+          <a href="#services">90-Day Program</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="#">Instagram</a>
+          <a href="#">LinkedIn</a>
+          <a href="#contact">Book a Call</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Timely Operations. All rights reserved.</p>
+      <p>Built with precision. Designed for results.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
